@@ -1,7 +1,9 @@
 // Generated from the July 2026 content model (tiered project data, verified links only).
 import { publication } from './experience';
 
-export type Tier = 'featured' | 'current' | 'archived';
+// 'contribution' is upstream open-source work: it keeps a page, but the
+// projects index lists it under Open source rather than numbering it.
+export type Tier = 'featured' | 'current' | 'archived' | 'contribution';
 
 export interface ProjectLinks {
   github?: string;
@@ -191,7 +193,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'utrp-firefox',
-    tier: 'current',
+    tier: 'contribution',
     title: 'UT Registration Plus for Firefox',
     summary:
       'Open-source contribution: a Firefox build of UT Registration Plus, the course-registration extension for UT Austin students, merged upstream.',
@@ -346,6 +348,36 @@ export const projects: Project[] = [
   }
 ];
 
+// Merged pull requests to other people's projects, newest first. A row links
+// to its write-up when `slug` names a project above, otherwise to the PR.
+export interface Contribution {
+  upstream: string;
+  title: string;
+  summary: string;
+  date: string;
+  pr: { number: number; url: string };
+  slug?: string;
+}
+
+export const contributions: Contribution[] = [
+  {
+    upstream: 'Longhorn-Developers/UT-Registration-Plus',
+    title: 'UT Registration Plus for Firefox',
+    summary:
+      'A Firefox build of the UT course-registration extension from its Chrome codebase, closing a request open since 2019.',
+    date: '2026-12',
+    pr: { number: 919, url: 'https://github.com/Longhorn-Developers/UT-Registration-Plus/pull/919' },
+    slug: 'utrp-firefox'
+  },
+  {
+    upstream: 'warpdotdev/opencode-warp',
+    title: "Warp's OpenCode plugin on OpenCode v2",
+    summary:
+      "Ported Warp's OpenCode plugin to OpenCode's v2 plugin API, so Warp's agent notifications work again on v2. Warp's maintainers cleaned up the rest and shipped it as 0.2.0.",
+    date: '2026-10',
+    pr: { number: 30, url: 'https://github.com/warpdotdev/opencode-warp/pull/30' }
+  }
+];
 
 export function getFeaturedProjects(): Project[] {
   return projects.filter(p => p.tier === 'featured');

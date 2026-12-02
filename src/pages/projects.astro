@@ -1,17 +1,18 @@
 ---
 import { publication, orcidUrl } from '../data/experience';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { projects, getFeaturedProjects } from '../data/projects';
+import { projects, contributions, getFeaturedProjects } from '../data/projects';
 
 const featured = getFeaturedProjects();
 // Everything that isn't featured, in the same order the index uses, so the
 // numbering below picks up where the featured grid leaves off.
-const rest = projects.filter((p) => p.tier !== 'featured');
+const numbered = projects.filter((p) => p.tier !== 'contribution');
+const rest = numbered.filter((p) => p.tier !== 'featured');
 
-// Position in the full project list, so a project keeps one number wherever
-// it appears.
+// Position in the numbered project list, so a project keeps one number
+// wherever it appears. Open-source contributions go by their PR number.
 const nn = (p: { slug: string }) =>
-  String(projects.findIndex((x) => x.slug === p.slug) + 1).padStart(2, '0');
+  String(numbered.findIndex((x) => x.slug === p.slug) + 1).padStart(2, '0');
 
 const restYears = rest.map((p) => Number(p.date.slice(0, 4)));
 const restSpan = `${Math.min(...restYears)}–${Math.max(...restYears)}`;
@@ -19,14 +20,14 @@ const restSpan = `${Math.min(...restYears)}–${Math.max(...restYears)}`;
 
 <BaseLayout
   title="Projects"
-  description="Fourteen projects: a SOSP '26 publication, GPU scheduling, concurrent data structures, Byzantine agreement, an OS kernel, open-source work, and the hardware I started on."
+  description="Thirteen projects and two merged open-source contributions: a SOSP '26 publication, GPU scheduling, concurrent data structures, Byzantine agreement, an OS kernel, and the hardware I started on."
 >
   <!-- Page head -->
   <section class="page-head">
     <div class="container">
       <div class="sec-head">
         <span class="sec-label">Projects</span>
-        <span class="sec-aside">14 projects · updated 2026-12</span>
+        <span class="sec-aside">13 projects · 2 merged PRs · updated 2026-12</span>
       </div>
       <h1 class="display">Papers and detours</h1>
       <p class="lede page-lede">
@@ -105,6 +106,33 @@ const restSpan = `${Math.min(...restYears)}–${Math.max(...restYears)}`;
                 <span class="idx-title">{p.title}</span>
                 <span class="idx-desc">{p.summary}</span>
                 <span class="label idx-year"><time datetime={p.date}>{p.date.slice(0, 4)}</time></span>
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- 03 / OPEN SOURCE. Same rows as 02, keyed by PR number instead of a
+       project number. A row with a write-up opens it; the rest open the PR. -->
+  <section class="section-tight" aria-labelledby="oss-heading">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-index">03</span>
+        <h2 class="sec-label" id="oss-heading">Open source</h2>
+        <span class="sec-aside">merged upstream</span>
+      </div>
+
+      <ol class="idx-list">
+        {
+          contributions.map((c) => (
+            <li>
+              <a class="idx-row" href={c.slug ? `/projects/${c.slug}` : c.pr.url}>
+                <span class="label idx-no">#{c.pr.number}</span>
+                <span class="idx-title">{c.title}{!c.slug && ' ↗'}</span>
+                <span class="idx-desc">{c.upstream} · {c.summary}</span>
+                <span class="label idx-year"><time datetime={c.date}>{c.date.slice(0, 4)}</time></span>
               </a>
             </li>
           ))
