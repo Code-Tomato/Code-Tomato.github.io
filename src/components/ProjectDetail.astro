@@ -18,6 +18,7 @@ const hasFigure = FIGURE_SLUGS.includes(project.slug);
 const textLinks = [
   { label: 'Write-up ↗', href: project.links.documentation },
   { label: 'Paper ↗', href: project.links.paper },
+  { label: 'Pull request ↗', href: project.links.pullRequest },
 ].filter((link): link is { label: string; href: string } => Boolean(link.href));
 
 const hasLinks = Boolean(project.links.github) || textLinks.length > 0;

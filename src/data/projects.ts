@@ -7,6 +7,7 @@ export interface ProjectLinks {
   github?: string;
   documentation?: string;
   paper?: string;
+  pullRequest?: string;
 }
 
 // The long read under a featured project's lede. HTML, like `description`.
@@ -187,6 +188,24 @@ export const projects: Project[] = [
         "The source stays private under the course's academic integrity policy; the design above is what I can discuss in detail. Developed on macOS against QEMU and debugged with gdb.",
       limitations: 'A teaching kernel, developed and run under QEMU emulation.'
     }
+  },
+  {
+    slug: 'utrp-firefox',
+    tier: 'current',
+    title: 'UT Registration Plus for Firefox',
+    summary:
+      'Open-source contribution: a Firefox build of UT Registration Plus, the course-registration extension for UT Austin students, merged upstream.',
+    date: '2026-12',
+    dateDisplay: 'December 2026',
+    tags: ['Open Source', 'Browser Extensions', 'TypeScript', 'Firefox', 'Vite', 'CI'],
+    category: ['Open Source', 'Web Applications'],
+    links: {
+      github: 'https://github.com/Longhorn-Developers/UT-Registration-Plus',
+      pullRequest: 'https://github.com/Longhorn-Developers/UT-Registration-Plus/pull/919'
+    },
+    description:
+      "<strong>Open-source contribution</strong> to UT Registration Plus, Longhorn Developers' extension that adds grade distributions, a schedule calendar and conflict warnings to UT's course catalog. It had only ever shipped for Chrome, and Firefox support had been an open issue since 2019. My <strong>pull request (#919), merged December 2026</strong>, builds a <strong>Firefox version from the same codebase</strong> with the Chrome build unchanged. The grade-distribution queries <strong>moved into the background script</strong>, since sql.js can't start inside a Firefox content script; I fixed the content scripts' styles, animation timing and fonts under Firefox; and <strong>CI now builds and uploads both browsers</strong>. It continued an earlier contributor's attempt and closed four issues.",
+    teamProject: false
   },
   {
     slug: 'yash',
