@@ -1,4 +1,4 @@
-// Content model synced to the September 2026 résumé.
+// Content model synced to the December 2026 résumé.
 // The SOSP '26 paper is public: title, venue, author position and results are
 // all stated on the résumé, so the site states them too.
 export interface Publication {
@@ -52,7 +52,10 @@ export const experience: ExperienceEntry[] = [
     period: 'Aug 2026 - Ongoing',
     track: 'research',
     bullets: [
-      "Building a harness that streams live vLLM scheduler and memory-manager stats to an LLM agent, which tunes vLLM's load balancer across replicas."
+      "Building a harness that streams live vLLM scheduler and memory-manager stats to an LLM agent, which tunes vLLM's load balancer across replicas.",
+      "Reproduced JITServe (NSDI '26) against 4 baselines on an A100 and traced 80%+ of its lead over the LTR baseline to chat traffic, not agent scheduling.",
+      "Logged per-request scheduling decisions and found 2 bugs that wrote off 98% of Tree-of-Thought agent calls; fixing both lifted Tree-of-Thought past the repo's unpatched oracle.",
+      'Ran a 28-run study: under heavy load, its length predictor did no better than a fixed 1024-token guess, and without heavy agents, dropping per-stage deadlines lifted Tree-of-Thought 2.1x.'
     ]
   },
   {
